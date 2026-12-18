@@ -192,3 +192,94 @@ header p {
     0 7px 0 #102b30,
     0 0 25px rgba(255, 230, 160, 0.8);
 }
+
+/* CHRISTMAS TOWN MAP LAYOUT */
+
+#town {
+  display: block;
+  position: relative;
+  min-height: 650px;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* ROADS */
+
+#town::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent 43%,
+      #c5b99b 43% 57%,
+      transparent 57%
+    ),
+    linear-gradient(
+      0deg,
+      transparent 43%,
+      #c5b99b 43% 57%,
+      transparent 57%
+    );
+
+  opacity: 0.85;
+}
+
+/* BUILDING POSITIONS */
+
+.building {
+  position: absolute;
+  z-index: 3;
+  width: 145px;
+  height: 135px;
+}
+
+.house {
+  top: 9%;
+  left: 7%;
+}
+
+.cafe {
+  top: 9%;
+  right: 7%;
+}
+
+.shop {
+  bottom: 9%;
+  left: 7%;
+}
+
+.park {
+  bottom: 9%;
+  right: 7%;
+}
+
+/* CENTRAL CHRISTMAS PLAZA */
+
+#town {
+  background-color: #244e43;
+}
+
+@media (max-width: 500px) {
+  #town {
+    min-height: 570px;
+  }
+
+  .building {
+    width: 115px;
+    height: 115px;
+  }
+
+  .house, .shop {
+    left: 3%;
+  }
+
+  .cafe, .park {
+    right: 3%;
+  }
+}
+

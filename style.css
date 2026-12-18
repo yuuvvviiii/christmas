@@ -6,326 +6,76 @@
 }
 
 body {
-  background: #101b2b;
-  font-family: monospace;
+  background: #101923;
   color: white;
+  font-family: monospace;
   min-height: 100vh;
+  overflow-x: hidden;
 }
 
-#game {
-  max-width: 900px;
+#game-container {
+  width: 100%;
+  max-width: 1100px;
   margin: auto;
-  padding: 20px;
+  padding: 15px;
+}
+
+#game-header {
   text-align: center;
+  padding: 20px 5px;
 }
 
-header {
-  padding: 25px 10px;
+#game-header h1 {
+  color: #ffe5a5;
+  font-size: clamp(22px, 5vw, 38px);
+  letter-spacing: 3px;
+  text-shadow: 3px 3px #6b3434;
 }
 
-header h1 {
-  color: #ffe6a3;
-  font-size: 30px;
-  margin-bottom: 10px;
-}
-
-header p {
-  color: #c9d8ed;
-}
-
-#town {
-  position: relative;
-  min-height: 520px;
-  background: #193c42;
-  border: 5px solid #d7e8e8;
-  border-radius: 12px;
-  overflow: hidden;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  place-items: center;
-  gap: 20px;
-  padding: 30px;
-  background-image:
-    radial-gradient(#ffffff 1px, transparent 1px);
-  background-size: 25px 25px;
-}
-
-.building {
-  width: 145px;
-  height: 135px;
-  background: #f1e0bd;
-  border: 4px solid #ffffff;
-  border-radius: 12px;
-  color: #273449;
-  font-size: 55px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: transform 0.2s;
-  box-shadow: 0 7px 0 #102b30;
-}
-
-.building span {
-  font-size: 12px;
-  font-weight: bold;
-  margin-top: 8px;
-}
-
-.building:hover {
-  transform: translateY(-6px);
-}
-
-.house {
-  background: #f3c9a5;
-}
-
-.cafe {
-  background: #d6b5a0;
-}
-
-.shop {
-  background: #f1b9bb;
-}
-
-.park {
-  background: #b9d9bb;
-}
-
-.snow {
-  position: absolute;
-  top: 10px;
-  left: 15px;
-  font-size: 25px;
-}
-
-#popup {
-  background: #fff1d5;
-  color: #293747;
-  padding: 25px;
-  margin: 20px auto;
-  border-radius: 12px;
-  max-width: 450px;
-}
-
-#popup button {
-  float: right;
-  padding: 5px 10px;
-  cursor: pointer;
-}
-
-.hidden {
-  display: none;
-}
-
-@media (max-width: 500px) {
-  #town {
-    padding: 15px;
-    gap: 15px;
-    min-height: 450px;
-  }
-
-  .building {
-    width: 125px;
-    height: 120px;
-  }
-
-  header h1 {
-    font-size: 24px;
-  }
-}
-
-/* CHRISTMAS NIGHT ATMOSPHERE */
-
-#town {
-  background-color: #173b43;
-  background-image:
-    radial-gradient(#ffffff 1px, transparent 1px),
-    radial-gradient(#d9eeee 1px, transparent 1px);
-  background-size: 35px 35px, 55px 55px;
-  background-position: 0 0, 15px 20px;
-  box-shadow: inset 0 0 50px #071c25;
-}
-
-/* ANIMATED SNOW */
-
-#town::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 2;
-
-  background-image:
-    radial-gradient(white 2px, transparent 3px),
-    radial-gradient(#e5f5ff 2px, transparent 3px),
-    radial-gradient(white 1px, transparent 2px);
-
-  background-size: 90px 90px, 130px 130px, 60px 60px;
-
-  animation: snowfall 8s linear infinite;
-}
-
-@keyframes snowfall {
-  from {
-    background-position: 0 0, 30px 0, 10px 0;
-  }
-
-  to {
-    background-position: 40px 400px, 80px 500px, 20px 300px;
-  }
-}
-
-/* BUILDING GLOW */
-
-.building {
-  position: relative;
-  z-index: 3;
-  box-shadow:
-    0 7px 0 #102b30,
-    0 0 18px rgba(255, 220, 150, 0.25);
-}
-
-.building:hover {
-  box-shadow:
-    0 7px 0 #102b30,
-    0 0 25px rgba(255, 230, 160, 0.8);
-}
-
-/* CHRISTMAS TOWN MAP LAYOUT */
-
-#town {
-  display: block;
-  position: relative;
-  min-height: 650px;
-  padding: 0;
-  overflow: hidden;
-}
-
-/* ROADS */
-
-#town::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-
-  background:
-    linear-gradient(
-      90deg,
-      transparent 43%,
-      #c5b99b 43% 57%,
-      transparent 57%
-    ),
-    linear-gradient(
-      0deg,
-      transparent 43%,
-      #c5b99b 43% 57%,
-      transparent 57%
-    );
-
-  opacity: 0.85;
-}
-
-/* BUILDING POSITIONS */
-
-.building {
-  position: absolute;
-  z-index: 3;
-  width: 145px;
-  height: 135px;
-}
-
-.house {
-  top: 9%;
-  left: 7%;
-}
-
-.cafe {
-  top: 9%;
-  right: 7%;
-}
-
-.shop {
-  bottom: 9%;
-  left: 7%;
-}
-
-.park {
-  bottom: 9%;
-  right: 7%;
-}
-
-/* CENTRAL CHRISTMAS PLAZA */
-
-#town {
-  background-color: #244e43;
-}
-
-@media (max-width: 500px) {
-  #town {
-    min-height: 570px;
-  }
-
-  .building {
-    width: 115px;
-    height: 115px;
-  }
-
-  .house, .shop {
-    left: 3%;
-  }
-
-  .cafe, .park {
-    right: 3%;
-  }
-}
-
-/* CENTRAL CHRISTMAS PLAZA */
-
-.plaza {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 3;
-
-  width: 190px;
-  padding: 15px 8px;
-  text-align: center;
-
-  background: #315e4c;
-  border: 3px solid #f6dfaa;
-  border-radius: 50%;
-
-  box-shadow: 0 0 25px rgba(255, 220, 140, 0.3);
-}
-
-.big-tree {
-  font-size: 55px;
-  animation: treeGlow 2s infinite alternate;
-}
-
-.plaza h3 {
-  color: #ffe6a3;
+#game-header p {
+  color: #c5d9e9;
+  margin-top: 10px;
   font-size: 13px;
-  margin-top: 5px;
 }
 
-.plaza p {
-  color: #e1eee3;
-  font-size: 9px;
-  margin-top: 5px;
+#game-world {
+  width: 100%;
+  border: 5px solid #d6c49c;
+  border-radius: 5px;
+  background: #263e48;
+  overflow: hidden;
+  box-shadow: 0 0 35px #0008;
 }
 
-@keyframes treeGlow {
-  from {
-    filter: drop-shadow(0 0 3px gold);
+#town-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+#game-message {
+  margin-top: 15px;
+  padding: 15px;
+  text-align: center;
+  color: #ffe5a5;
+  background: #263746;
+  border: 2px solid #a58c66;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  #game-container {
+    padding: 8px;
   }
-  to {
-    filter: drop-shadow(0 0 15px gold);
+
+  #game-header {
+    padding: 15px 5px;
+  }
+
+  #game-message {
+    font-size: 11px;
   }
 }
 

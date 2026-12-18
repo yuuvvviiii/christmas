@@ -252,11 +252,12 @@ const buildings = [
 canvas.style.cursor = "pointer";
 
 canvas.addEventListener("click", function(event) {
-  messageBox.textContent = "MAP TAPPED!";
   const rect = canvas.getBoundingClientRect();
 
   const mouseX = (event.clientX - rect.left) * (canvas.width / rect.width);
   const mouseY = (event.clientY - rect.top) * (canvas.height / rect.height);
+
+  let clickedBuilding = null;
 
   buildings.forEach(building => {
     if (
@@ -265,8 +266,13 @@ canvas.addEventListener("click", function(event) {
       mouseY >= building.y &&
       mouseY <= building.y + building.height
     ) {
-      messageBox.textContent = building.name + " — Coming soon! ♡";
+      clickedBuilding = building;
     }
   });
-});
 
+  if (clickedBuilding) {
+    messageBox.textContent = clickedBuilding.name + " — Coming soon! ♡";
+  } else {
+    messageBox.textContent = "You are exploring Christmas Town! ❄";
+  }
+});

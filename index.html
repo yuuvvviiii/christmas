@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Christmas Town 🎄</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="game">
+    <header>
+      <h1>🎄 Christmas Town</h1>
+      <p>A little world made just for you.</p>
+    </header>
+
+    <main id="town">
+      <div class="snow">❄️</div>
+
+      <div class="building house" onclick="openBuilding('house')">
+        🏡
+        <span>Little House</span>
+      </div>
+
+      <div class="building cafe" onclick="openBuilding('cafe')">
+        ☕
+        <span>Memory Café</span>
+      </div>
+
+      <div class="building shop" onclick="openBuilding('shop')">
+        🎁
+        <span>Gift Shop</span>
+      </div>
+
+      <div class="building park" onclick="openBuilding('park')">
+        🎄
+        <span>Christmas Park</span>
+      </div>
+    </main>
+
+    <section id="popup" class="hidden">
+      <button onclick="closeBuilding()">✕</button>
+      <h2 id="building-title"></h2>
+      <p id="building-message"></p>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

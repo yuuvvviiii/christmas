@@ -283,3 +283,49 @@ header p {
   }
 }
 
+/* CENTRAL CHRISTMAS PLAZA */
+
+.plaza {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+
+  width: 190px;
+  padding: 15px 8px;
+  text-align: center;
+
+  background: #315e4c;
+  border: 3px solid #f6dfaa;
+  border-radius: 50%;
+
+  box-shadow: 0 0 25px rgba(255, 220, 140, 0.3);
+}
+
+.big-tree {
+  font-size: 55px;
+  animation: treeGlow 2s infinite alternate;
+}
+
+.plaza h3 {
+  color: #ffe6a3;
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.plaza p {
+  color: #e1eee3;
+  font-size: 9px;
+  margin-top: 5px;
+}
+
+@keyframes treeGlow {
+  from {
+    filter: drop-shadow(0 0 3px gold);
+  }
+  to {
+    filter: drop-shadow(0 0 15px gold);
+  }
+}
+

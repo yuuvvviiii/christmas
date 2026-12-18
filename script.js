@@ -1,5 +1,5 @@
 
-// CHRISTMAS TOWN - GAME ENGINE
+// CHRISTMAS TOWN - STARDew STYLE GAME ENGINE
 
 const canvas = document.getElementById("town-canvas");
 const ctx = canvas.getContext("2d");
@@ -10,181 +10,199 @@ const ROWS = 17;
 
 canvas.width = COLS * TILE;
 canvas.height = ROWS * TILE;
-
 ctx.imageSmoothingEnabled = false;
 
-// COLOURS
-const colours = {
-  snow: "#dceaf0",
-  snowLight: "#f2f7f8",
-  snowDark: "#b8cdd5",
-  grass: "#739b75",
-  path: "#c5aa83",
-  pathLight: "#e1cba7",
-  wood: "#87583f",
-  roof: "#a44742",
-  roofDark: "#713c3b",
+const C = {
+  snow: "#e4edf0",
+  snowLight: "#f7f9f7",
+  snowShadow: "#c5d8dc",
+  grass: "#668d65",
+  grassDark: "#496f52",
+  path: "#b99a75",
+  pathLight: "#d8bd98",
+  wood: "#79503b",
+  wall: "#e8c99f",
+  roof: "#984b49",
+  roofDark: "#683b40",
+  green: "#286044",
+  greenLight: "#3d7951",
   window: "#ffdc82"
 };
 
-// DRAW PIXEL
-function pixel(x, y, w, h, colour) {
-  ctx.fillStyle = colour;
+function pixel(x, y, w, h, color) {
+  ctx.fillStyle = color;
   ctx.fillRect(x, y, w, h);
 }
 
-// DRAW SNOWY GROUND
+// SNOWY GRASS
 function drawGround() {
   for (let y = 0; y < ROWS; y++) {
     for (let x = 0; x < COLS; x++) {
-      pixel(
-        x * TILE,
-        y * TILE,
-        TILE,
-        TILE,
-        colours.snow
-      );
+      const px = x * TILE;
+      const py = y * TILE;
 
-      if ((x * 7 + y * 11) % 5 === 0) {
-        pixel(
-          x * TILE + 8,
-          y * TILE + 8,
-          4,
-          4,
-          colours.snowDark
-        );
+      pixel(px, py, TILE, TILE, C.snow);
+
+      if ((x * 7 + y * 13) % 6 === 0) {
+        pixel(px + 5, py + 8, 5, 3, C.snowShadow);
+        pixel(px + 22, py + 23, 4, 3, C.snowLight);
       }
 
-      if ((x * 3 + y * 5) % 9 === 0) {
-        pixel(
-          x * TILE + 21,
-          y * TILE + 20,
-          3,
-          3,
-          colours.snowLight
-        );
+      if ((x * 3 + y * 5) % 13 === 0) {
+        pixel(px + 12, py + 18, 8, 5, C.grass);
+        pixel(px + 14, py + 16, 5, 3, C.snow);
       }
     }
   }
 }
 
-// DRAW WINDING PATH
+// WINDING VILLAGE PATH
 function drawPath() {
-  ctx.fillStyle = colours.path;
-
+  ctx.fillStyle = C.path;
   ctx.beginPath();
-  ctx.moveTo(0, 250);
-  ctx.lineTo(230, 250);
-  ctx.lineTo(230, 180);
-  ctx.lineTo(410, 180);
-  ctx.lineTo(410, 250);
-  ctx.lineTo(768, 250);
-  ctx.lineTo(768, 310);
-  ctx.lineTo(0, 310);
+  ctx.moveTo(0, 260);
+  ctx.lineTo(225, 260);
+  ctx.lineTo(225, 220);
+  ctx.lineTo(390, 220);
+  ctx.lineTo(390, 260);
+  ctx.lineTo(768, 260);
+  ctx.lineTo(768, 320);
+  ctx.lineTo(0, 320);
   ctx.closePath();
   ctx.fill();
 
-  // Path details
-  for (let x = 0; x < 768; x += 48) {
-    pixel(x, 270, 8, 4, colours.pathLight);
-    pixel(x + 20, 292, 5, 4, colours.pathLight);
+  for (let x = 0; x < 768; x += 40) {
+    pixel(x, 273, 12, 4, C.pathLight);
+    pixel(x + 19, 296, 7, 4, C.pathLight);
   }
 }
 
-// DRAW A PIXEL TREE
+// PINE TREES
 function drawTree(x, y) {
-  // Shadow
-  pixel(x + 5, y + 47, 28, 8, "#a5bbc0");
+  pixel(x + 7, y + 45, 28, 7, C.snowShadow);
+  pixel(x + 16, y + 34, 9, 17, C.wood);
 
-  // Trunk
-  pixel(x + 16, y + 34, 8, 18, "#79513b");
+  pixel(x + 12, y + 2, 17, 12, C.green);
+  pixel(x + 7, y + 13, 27, 14, C.greenLight);
+  pixel(x, y + 25, 42, 17, C.green);
 
-  // Leaves
-  pixel(x + 12, y + 2, 16, 10, "#285a43");
-  pixel(x + 6, y + 12, 28, 12, "#347653");
-  pixel(x, y + 24, 40, 15, "#286446");
+  pixel(x + 12, y + 2, 17, 4, C.snowLight);
+  pixel(x + 7, y + 13, 27, 4, C.snowLight);
+  pixel(x, y + 25, 42, 4, C.snowLight);
 
-  // Snow on branches
-  pixel(x + 12, y + 2, 16, 4, "#f5f8fa");
-  pixel(x + 6, y + 12, 28, 4, "#f5f8fa");
-  pixel(x, y + 24, 40, 4, "#f5f8fa");
+  pixel(x + 11, y + 21, 5, 5, "#d75c62");
+  pixel(x + 28, y + 31, 5, 5, "#f4ce67");
 }
 
-// DRAW A COTTAGE
-function drawHouse(x, y, roofColour, name) {
+// DETAILED COTTAGES
+function drawHouse(x, y, roof) {
   // Shadow
-  pixel(x - 5, y + 58, 110, 10, "#9db6bf");
+  pixel(x - 6, y + 69, 112, 10, C.snowShadow);
 
-  // Building walls
-  pixel(x, y + 25, 100, 55, "#d7b58d");
-  pixel(x + 5, y + 30, 90, 45, "#f0d6ac");
+  // Walls
+  pixel(x, y + 23, 100, 57, C.wood);
+  pixel(x + 5, y + 27, 90, 48, C.wall);
 
   // Roof
-  pixel(x - 5, y + 15, 110, 15, roofColour);
-  pixel(x + 5, y + 5, 90, 15, roofColour);
-  pixel(x + 20, y - 5, 60, 15, roofColour);
+  pixel(x - 7, y + 14, 114, 15, C.roofDark);
+  pixel(x + 3, y + 5, 94, 16, roof);
+  pixel(x + 19, y - 5, 62, 16, roof);
 
-  // Snow on roof
-  pixel(x + 5, y + 5, 90, 5, "#f4f8fa");
-  pixel(x + 20, y - 5, 60, 5, "#f4f8fa");
+  // Snow roof layers
+  pixel(x + 3, y + 5, 94, 5, C.snowLight);
+  pixel(x + 19, y - 5, 62, 5, C.snowLight);
+  pixel(x - 7, y + 14, 114, 5, C.snowLight);
+
+  // Chimney
+  pixel(x + 72, y - 17, 13, 24, C.wood);
+  pixel(x + 69, y - 19, 19, 5, C.snowLight);
 
   // Door
-  pixel(x + 42, y + 48, 18, 32, "#704631");
-  pixel(x + 55, y + 63, 3, 3, "#ffdc82");
+  pixel(x + 40, y + 47, 20, 33, C.wood);
+  pixel(x + 55, y + 62, 3, 3, C.window);
 
   // Windows
-  pixel(x + 12, y + 39, 17, 17, "#ffdb83");
-  pixel(x + 72, y + 39, 17, 17, "#ffdb83");
+  pixel(x + 11, y + 38, 19, 19, C.window);
+  pixel(x + 70, y + 38, 19, 19, C.window);
 
-  pixel(x + 19, y + 39, 3, 17, "#a66c45");
-  pixel(x + 12, y + 46, 17, 3, "#a66c45");
-
-  pixel(x + 79, y + 39, 3, 17, "#a66c45");
-  pixel(x + 72, y + 46, 17, 3, "#a66c45");
+  pixel(x + 19, y + 38, 3, 19, C.wood);
+  pixel(x + 11, y + 46, 19, 3, C.wood);
+  pixel(x + 78, y + 38, 3, 19, C.wood);
+  pixel(x + 70, y + 46, 19, 3, C.wood);
 }
 
-// DRAW CENTRAL CHRISTMAS TREE
+// CHRISTMAS TOWN SQUARE
 function drawChristmasTree(x, y) {
-  pixel(x + 18, y + 70, 20, 18, "#79513b");
+  pixel(x + 18, y + 69, 20, 20, C.wood);
 
-  pixel(x + 17, y + 5, 22, 15, "#286446");
-  pixel(x + 8, y + 20, 40, 18, "#32764e");
-  pixel(x, y + 38, 56, 22, "#235d40");
+  pixel(x + 17, y + 7, 22, 16, C.green);
+  pixel(x + 9, y + 22, 39, 18, C.greenLight);
+  pixel(x, y + 39, 57, 24, C.green);
 
-  // Decorations
-  pixel(x + 26, y + 15, 6, 6, "#ffdc82");
-  pixel(x + 12, y + 31, 6, 6, "#e77b82");
-  pixel(x + 39, y + 40, 6, 6, "#ffdc82");
-  pixel(x + 25, y + 49, 6, 6, "#e77b82");
+  pixel(x + 17, y + 7, 22, 4, C.snowLight);
+  pixel(x + 9, y + 22, 39, 4, C.snowLight);
+  pixel(x, y + 39, 57, 4, C.snowLight);
 
-  // Star
   pixel(x + 25, y, 8, 8, "#ffdf70");
+  pixel(x + 13, y + 31, 6, 6, "#e66b76");
+  pixel(x + 38, y + 43, 6, 6, "#ffdf70");
+  pixel(x + 25, y + 52, 6, 6, "#e66b76");
+  pixel(x + 25, y + 20, 6, 6, "#ffdf70");
 }
 
-// DRAW THE WORLD
+// STREET LAMPS
+function drawLamp(x, y) {
+  pixel(x + 7, y + 12, 5, 28, C.wood);
+  pixel(x + 2, y + 5, 15, 13, "#4b4c52");
+  pixel(x + 5, y + 8, 9, 7, C.window);
+  pixel(x, y + 3, 19, 4, C.wood);
+}
+
+// SNOWMAN
+function drawSnowman(x, y) {
+  pixel(x + 5, y + 22, 23, 15, C.snowLight);
+  pixel(x + 9, y + 9, 16, 15, C.snowLight);
+  pixel(x + 10, y + 5, 14, 5, C.wood);
+  pixel(x + 14, y + 14, 3, 3, "#303d48");
+  pixel(x + 21, y + 14, 3, 3, "#303d48");
+  pixel(x + 17, y + 20, 5, 3, "#d77b54");
+}
+
+// COMPLETE WORLD
 function drawWorld() {
   drawGround();
   drawPath();
 
-  // Trees around the village
-  drawTree(30, 40);
-  drawTree(100, 100);
-  drawTree(650, 35);
-  drawTree(700, 100);
-  drawTree(30, 360);
-  drawTree(650, 370);
-  drawTree(570, 60);
-  drawTree(150, 370);
-  drawTree(550, 350);
+  // Forest
+  drawTree(15, 35);
+  drawTree(80, 30);
+  drawTree(650, 25);
+  drawTree(710, 70);
+  drawTree(20, 365);
+  drawTree(650, 390);
+  drawTree(570, 35);
+  drawTree(150, 390);
 
-  // Buildings
-  drawHouse(90, 100, "#a44742", "house");
-  drawHouse(540, 100, "#537c9c", "cafe");
-  drawHouse(90, 320, "#9d633e", "shop");
-  drawHouse(540, 320, "#a44742", "park");
+  // Four cottages
+  drawHouse(90, 100, "#a44742");
+  drawHouse(540, 100, "#537c9c");
+  drawHouse(90, 320, "#a66b3e");
+  drawHouse(540, 320, "#a44742");
 
-  // Christmas plaza
+  // Town square
   drawChristmasTree(355, 195);
+
+  // Decorations
+  drawLamp(255, 225);
+  drawLamp(470, 225);
+  drawSnowman(300, 340);
+  drawSnowman(465, 340);
+
+  // Small bushes
+  pixel(235, 365, 25, 12, C.green);
+  pixel(235, 361, 25, 5, C.snowLight);
+  pixel(490, 365, 25, 12, C.green);
+  pixel(490, 361, 25, 5, C.snowLight);
 }
 
 // FALLING SNOW
@@ -201,17 +219,10 @@ for (let i = 0; i < 65; i++) {
 
 function animateSnow() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
-
   drawWorld();
 
   snowflakes.forEach(flake => {
-    pixel(
-      flake.x,
-      flake.y,
-      flake.size,
-      flake.size,
-      "#ffffff"
-    );
+    pixel(flake.x, flake.y, flake.size, flake.size, "#ffffff");
 
     flake.y += flake.speed;
     flake.x += Math.sin(flake.y / 20) * 0.3;
@@ -226,6 +237,8 @@ function animateSnow() {
 }
 
 animateSnow();
+
+
 // BUILDING CLICK INTERACTIONS
 
 const messageBox = document.getElementById("game-message");

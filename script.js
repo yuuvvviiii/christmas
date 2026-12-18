@@ -226,5 +226,46 @@ function animateSnow() {
 }
 
 animateSnow();
+// BUILDING CLICK INTERACTIONS
 
+const messageBox = document.getElementById("game-message");
+
+const buildings = [
+  {
+    name: "Your Little Home",
+    x: 85, y: 95, width: 110, height: 85
+  },
+  {
+    name: "Christmas Cafe",
+    x: 535, y: 95, width: 110, height: 85
+  },
+  {
+    name: "Gift Shop",
+    x: 85, y: 315, width: 110, height: 85
+  },
+  {
+    name: "Memory House",
+    x: 535, y: 315, width: 110, height: 85
+  }
+];
+
+canvas.style.cursor = "pointer";
+
+canvas.addEventListener("click", function(event) {
+  const rect = canvas.getBoundingClientRect();
+
+  const mouseX = (event.clientX - rect.left) * (canvas.width / rect.width);
+  const mouseY = (event.clientY - rect.top) * (canvas.height / rect.height);
+
+  buildings.forEach(building => {
+    if (
+      mouseX >= building.x &&
+      mouseX <= building.x + building.width &&
+      mouseY >= building.y &&
+      mouseY <= building.y + building.height
+    ) {
+      messageBox.textContent = building.name + " — Coming soon! ♡";
+    }
+  });
+});
 

@@ -4,9 +4,11 @@
 const canvas = document.getElementById("town-canvas");
 const ctx = canvas.getContext("2d");
 
-const TILE = 32;
-const COLS = 24;
-const ROWS = 17;
+canvas.width = 1536;
+canvas.height = 1024;
+
+const townMap = new Image();
+townMap.src = "town-map.png";
 
 canvas.width = COLS * TILE;
 canvas.height = ROWS * TILE;
@@ -170,41 +172,10 @@ function drawSnowman(x, y) {
 
 // COMPLETE WORLD
 function drawWorld() {
-  drawGround();
-  drawPath();
-
-  // Forest
-  drawTree(15, 35);
-  drawTree(80, 30);
-  drawTree(650, 25);
-  drawTree(710, 70);
-  drawTree(20, 365);
-  drawTree(650, 390);
-  drawTree(570, 35);
-  drawTree(150, 390);
-
-  // Four cottages
-  drawHouse(90, 100, "#a44742");
-  drawHouse(540, 100, "#537c9c");
-  drawHouse(90, 320, "#a66b3e");
-  drawHouse(540, 320, "#a44742");
-
-  // Town square
-  drawChristmasTree(355, 195);
-
-  // Decorations
-  drawLamp(255, 225);
-  drawLamp(470, 225);
-  drawSnowman(300, 340);
-  drawSnowman(465, 340);
-
-  // Small bushes
-  pixel(235, 365, 25, 12, C.green);
-  pixel(235, 361, 25, 5, C.snowLight);
-  pixel(490, 365, 25, 12, C.green);
-  pixel(490, 361, 25, 5, C.snowLight);
+  if (townMap.complete && townMap.naturalWidth > 0) {
+    ctx.drawImage(townMap, 0, 0, canvas.width, canvas.height);
+  }
 }
-
 // FALLING SNOW
 const snowflakes = [];
 

@@ -252,6 +252,7 @@ const buildings = [
 canvas.style.cursor = "pointer";
 
 canvas.addEventListener("click", function(event) {
+  messageBox.textContent = "MAP TAPPED!";
   const rect = canvas.getBoundingClientRect();
 
   const mouseX = (event.clientX - rect.left) * (canvas.width / rect.width);
